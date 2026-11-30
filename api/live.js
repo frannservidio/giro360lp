@@ -30,6 +30,10 @@ var SCHEDULE = {
   // 'AAAA-MM-DD': 'XXXXXXXXXXX'  <- agregá acá el video de la próxima emisión
 };
 
+// false = receso entre temporadas: no busca vivo, devuelve el último programa con mode 'break'.
+// Al volver el vivo, ponerlo en true (y data-season="on" en index.html).
+var SEASON_LIVE = false;
+
 var CHANNEL_ID = 'UCWFylKzypM2c1aRt5SImiuQ'; // youtube.com/c/0221comar
 var MATCH = /giro\s*-?\s*360/i;
 var FALLBACK_VIDEO_ID = 'gHTDGwQImLs'; // último programa completo verificado (jueves 26/11/2026, cierre de temporada)
@@ -120,6 +124,19 @@ module.exports = async function handler(req, res) {
     var today = ymd(now);
     var target = prevBroadcast(now);
     var bDay = isBroadcastDay(now);
+
+    if (!SEASON_LIVE) {
+      var last = null;
+      try {
+        var all = await getEpisodes();
+        all.sort(function (x, y) { return x.airedOn < y.airedOn ? 1 : -1; });
+        last = all[0] || null;
+      } catch (e) {}
+      var schedDates = Object.keys(SCHEDULE).sort();
+      var lastSched = schedDates[schedDates.length - 1];
+      if (!last || (lastSched && lastSched >= last.airedOn)) last = { videoId: SCHEDULE[lastSched], airedOn: lastSched };
+      return res.status(200).json({ mode: 'break', videoId: last.videoId || FALLBACK_VIDEO_ID, title: last.title || null, airedOn: last.airedOn || null });
+    }
 
     // 1) override manual
     if (SCHEDULE[target]) {

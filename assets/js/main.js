@@ -394,7 +394,12 @@
       frame.appendChild(f);
     };
 
+    var seasonOff = frame.getAttribute('data-season') === 'off';
     var fallback = function () {
+      if (seasonOff) {
+        if (badge) badge.textContent = 'Temporada 2026 finalizada · mirá los programas en YouTube';
+        return;
+      }
       if (badge) {
         badge.textContent = enFranja()
           ? 'Estamos al aire — miralo en YouTube'
@@ -411,7 +416,9 @@
           frame.classList.add('is-live');
           if (status) { status.textContent = 'En vivo ahora'; status.classList.add('on'); }
         } else if (status) {
-          if (d.airedOn && d.airedOn === ymdBA()) {
+          if (seasonOff || d.mode === 'break') {
+            status.textContent = d.airedOn ? 'Último programa de la temporada · ' + fmtAired(d.airedOn) : 'Último programa de la temporada';
+          } else if (d.airedOn && d.airedOn === ymdBA()) {
             // Es de hoy: si todavía no llegó el horario, avisamos; si ya pasó
             // (esté en vivo, recién terminado o ya publicado entero), no decimos
             // "estreno 16 h" porque induce a error.
