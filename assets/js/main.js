@@ -158,8 +158,8 @@
 
     var show = function () {
       var f = document.createElement('iframe');
-      f.src = 'https://www.instagram.com/reel/' + list[idx] + '/embed';
-      f.title = 'Reel de ' + brand;
+      f.src = 'https://www.instagram.com/p/' + list[idx] + '/embed';
+      f.title = 'Publicación de ' + brand;
       f.setAttribute('allow', 'autoplay; clipboard-write; encrypted-media; picture-in-picture');
       f.setAttribute('allowfullscreen', '');
       f.setAttribute('scrolling', 'no');
