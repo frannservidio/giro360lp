@@ -22,7 +22,7 @@
         var opts = {
           decimalPlaces: dec,
           decimal: ',',
-          separator: '.',
+          separator: el.hasAttribute('data-count-sep') ? el.getAttribute('data-count-sep') : '.', // años: data-count-sep=""
           duration: 1.6,
           suffix: el.getAttribute('data-count-suffix') || '',
           prefix: el.getAttribute('data-count-prefix') || ''

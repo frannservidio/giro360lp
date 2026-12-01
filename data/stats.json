@@ -1,6 +1,6 @@
 {
-  "instagramFollowers": 39400,
-  "updatedAt": "2026-11-30",
+  "instagramFollowers": 39422,
+  "updatedAt": "2026-12-01",
   "_como_actualizar": "Cambiá instagramFollowers y updatedAt, guardá, y hacé git add/commit/push. La página lee este número solo y recalcula el texto (38 mil, 40,5 mil, 1,2 M, etc.). No hay forma automática de leerlo de Instagram (bloquea el scraping sin login), así que se actualiza a mano acá.",
-  "_fuente": "instagram.com/giro360lp (perfil público: \"39,4 mil seguidores\", redondeado a centenas). Verificado el 2026-11-30 hora de Buenos Aires."
+  "_fuente": "Estadísticas de Instagram de @giro360lp (captura privada provista por el equipo): \"39.422 Total de seguidores\". Recibida el 2026-12-01 hora de Buenos Aires."
 }
