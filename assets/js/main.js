@@ -331,8 +331,8 @@
         var n = d && Number(d.instagramFollowers);
         if (!n || !isFinite(n) || n <= 0) return;
         var value, suffix;
-        if (n >= 1000000) { value = Math.round(n / 100000) / 10; suffix = ' M'; }
-        else if (n >= 1000) { value = Math.round(n / 100) / 10; suffix = ' mil'; }
+        if (n >= 1000000) { value = Math.floor(n / 100000) / 10; suffix = ' M'; }
+        else if (n >= 1000) { value = Math.floor(n / 100) / 10; suffix = ' mil'; } // trunca como Instagram, nunca redondea hacia arriba
         else { value = n; suffix = ''; }
         var dec = (value % 1 === 0) ? 0 : 1;
         var numStr = (dec ? value.toFixed(1) : String(Math.round(value))).replace('.', ',');
